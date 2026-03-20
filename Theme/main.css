@@ -1,0 +1,183 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    color: #000000;
+    transition: 0.4s;
+}
+
+.card {
+    background-color: #f8f9fa;
+    border: 1px solid #fff;
+}
+
+.switch-track {
+    background-color: #f3f3f3;
+}
+
+.card-content p {
+    color: #333333;
+}
+
+body.dark {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.dark .card {
+    background-color: #1e1e1e;
+}
+
+body.dark .switch-track {
+    background-color: #333333;
+}
+
+body.dark .card-content p {
+    color: #bbbbbb;
+}
+.container {
+    width: 100%;
+    max-width: 650px;
+    border: 1px solid #333;
+    padding: 40px;
+    border-radius: 20px;
+    margin: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.logo {
+    font-size: 24px;
+    color: var(--text-main);
+}
+
+.tooggle {
+    position: absolute;
+    top: -5px;
+    right: 25px;
+    z-index: 1000;
+}
+
+.switch {
+    position: relative;
+    width: 70px;
+    height: 37px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.switch-track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--track-light);
+    border-radius: 40px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.switch-thumb {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    width: 30px;
+    height: 30px;
+    background-color: var(--thumb-light);
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Khi checkbox được checked */
+#theme-switch:checked+.switch-track {
+    background-color: var(--track-dark);
+}
+
+#theme-switch:checked+.switch-track .switch-thumb {
+    transform: translateX(36px);
+    background-color: var(--thumb-dark);
+}
+
+/* Icon styles */
+.switch-thumb .icon-moon {
+    display: none;
+    font-size: 18px;
+}
+
+.switch-thumb .icon-sun {
+    display: block;
+    font-size: 18px;
+}
+
+#theme-switch:checked+.switch-track .switch-thumb .icon-moon {
+    display: block;
+}
+
+#theme-switch:checked+.switch-track .switch-thumb .icon-sun {
+    display: none;
+}
+
+/* Hover effects */
+.switch:hover .switch-track {
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.switch:hover .switch-thumb {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    transition: background-color var(--transition-speed);
+}
+
+.card-title {
+    color: var(--text-main);
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.card-image img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: block;
+    object-fit: cover;
+}
+
+.card-content p {
+    color: var(--text-sub);
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
